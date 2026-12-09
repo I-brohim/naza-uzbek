@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         NAZA — o‘zbekcha subtitrlar
 // @namespace    naza-subtitles
-// @version      2026.12.09.07.57
+// @version      2026.12.09.08.20
 // @description  Shows Uzbek subtitles on the official NAZA documentary on YouTube.
 // @match        https://www.youtube.com/*
 // @match        https://m.youtube.com/*

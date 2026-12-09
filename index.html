@@ -3,41 +3,150 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
-    <title>NAZA</title>
-    <link rel="stylesheet" href="./styles.css">
-    <script type="module" src="./player.js"></script>
+    <title data-i18n="watchTitle">NAZA filmini subtitrlar bilan ko‘rish</title>
+    <link rel="stylesheet" href="./assets/styles.css">
+    <style>
+      main { max-width: 44rem; }
+      h2 { margin: 0 0 0.5rem; font-size: clamp(1.4rem, 3.5vw, 1.9rem); }
+      p, li { line-height: 1.6; }
+      .language { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0; padding: 0; border: 0; }
+      .language legend { padding: 0; margin-bottom: 0.5rem; color: #d0ccc5; }
+      .language label { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem;
+        padding: 0 0.9rem; border: 1px solid #77736e; border-radius: 0.375rem; background: #242525; cursor: pointer; }
+      .language label:has(input:checked) { border-color: #f2cc8e; color: #f2cc8e; }
+      details { margin-block: 0.75rem; border: 1px solid #3a3b3b; border-radius: 0.5rem; background: #1b1c1c; }
+      summary { display: flex; justify-content: space-between; gap: 1rem; padding: 0.9rem 1rem;
+        font-weight: 600; font-size: 1.1rem; cursor: pointer; }
+      .this-device { color: #f2cc8e; font-size: 0.85rem; font-weight: 500; }
+      details > :not(summary) { margin-inline: 1rem; }
+      details > :last-child { margin-bottom: 1rem; }
+      ol { padding-left: 1.4rem; }
+      li { margin-bottom: 0.6rem; }
+      .button, button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 0.9rem;
+        border: 1px solid #77736e; border-radius: 0.375rem; background: #242525; color: #f2cc8e;
+        font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; vertical-align: middle; }
+      .bookmarklet { border-style: dashed; cursor: grab; }
+      .hint { display: block; color: #a9a59f; font-size: 0.92rem; }
+      textarea { display: block; box-sizing: border-box; width: 100%; height: 6rem; margin-top: 0.5rem;
+        background: #111; color: #d0ccc5; border: 1px solid #3a3b3b; font: 0.75rem/1.3 ui-monospace, monospace; }
+      .copied { color: #9fd49f; margin-left: 0.5rem; }
+    </style>
   </head>
   <body>
     <main>
       <header>
         <h1>NAZA</h1>
-        <div class="header-actions">
-          <a class="guardian-link" href="./watch.html" data-i18n="watchWithSubtitles">Subtitrlar bilan ko‘rish</a>
-          <a class="guardian-link" href="https://www.theguardian.com/film/ng-interactive/2026/dec/07/naza-the-official-documentary" target="_blank" rel="noopener" data-i18n="watchOnGuardian" data-i18n-aria="watchOnGuardianAria" aria-label="The Guardian saytida ko‘rish (yangi oynada ochiladi)">The Guardian saytida ko‘rish</a>
-          <div class="subtitle-picker">
-            <label for="subtitle-language" data-i18n="subtitles">Subtitrlar</label>
-            <select id="subtitle-language">
-              <option value="uz" lang="uz" selected>O‘zbekcha</option>
-              <option value="ru" lang="ru">Русский</option>
-              <option value="off" data-i18n="off">O‘chirilgan</option>
-            </select>
-          </div>
-        </div>
       </header>
 
-      <div class="video"><div id="player"></div></div>
-      <p id="subtitle" class="subtitle" dir="auto"></p>
-      <p id="subtitle-status" class="status" role="status" hidden></p>
-      <p id="player-status" class="status" role="status" hidden>
-        <span id="player-message"></span>
-        <a href="./watch.html" data-i18n="watchOnYouTube">YouTube’da subtitrlar bilan ko‘rish</a>
-      </p>
-      <noscript>
-        <p class="status">Subtitrlar bilan ko‘rish uchun JavaScript’ni yoqing.
-          <a href="https://www.youtube.com/watch?v=DZTgLBZ9Zuc">YouTube’da ko‘rish</a>
-        </p>
-      </noscript>
+      <h2 data-i18n="watchWithSubtitles"></h2>
+
+      <fieldset class="language">
+        <legend data-i18n="subtitles"></legend>
+        <label><input type="radio" name="language" value="uz" checked> <span lang="uz">O‘zbekcha</span></label>
+        <label><input type="radio" name="language" value="ru"> <span lang="ru">Русский</span></label>
+      </fieldset>
+
+      <details id="computer">
+        <summary><span data-i18n="computerTitle"></span> <span class="this-device" data-i18n="thisDevice" hidden></span></summary>
+        <ol>
+          <li data-i18n-html="computerDrag"></li>
+          <li data-i18n-html="computerOpen"></li>
+        </ol>
+        <p data-i18n-html="computerAuto"></p>
+      </details>
+
+      <details id="ios">
+        <summary><span data-i18n="iosTitle"></span> <span class="this-device" data-i18n="thisDevice" hidden></span></summary>
+        <ol>
+          <li><button type="button" data-copy="code" data-i18n="copyCode"></button></li>
+          <li data-i18n-html="iosBookmark"></li>
+          <li data-i18n-html="iosOpen"></li>
+          <li data-i18n-html="iosRun"></li>
+        </ol>
+      </details>
+
+      <details id="android">
+        <summary><span data-i18n="androidTitle"></span> <span class="this-device" data-i18n="thisDevice" hidden></span></summary>
+        <ol>
+          <li><button type="button" data-copy="code" data-i18n="copyCode"></button></li>
+          <li data-i18n-html="androidBookmark"></li>
+          <li data-i18n-html="androidOpen"></li>
+          <li data-i18n-html="androidRun"></li>
+        </ol>
+        <p data-i18n-html="androidAuto"></p>
+      </details>
+
+
+      <noscript><p>Bu sahifa uchun JavaScript’ni yoqing. Включите JavaScript для этой страницы.</p></noscript>
     </main>
+
+    <script type="module">
+      import { applyLanguage, saveChoice, savedChoice, t } from './assets/i18n.js';
+
+      const film = 'https://www.youtube.com/watch?v=DZTgLBZ9Zuc';
+      const names = { uz: 'O‘zbekcha', ru: 'Русский' };
+      const scripts = { uz: './userscripts/naza-uzbek.user.js', ru: './userscripts/naza-russian.user.js' };
+      let bookmarklets = {};
+      let language = savedChoice() === 'ru' ? 'ru' : 'uz';
+
+      // Translated markup is rebuilt on each switch, so links get filled in after it.
+      function render() {
+        applyLanguage(language);
+        for (const link of document.querySelectorAll('.bookmarklet')) {
+          link.href = bookmarklets[language] || film;
+          link.textContent = `NAZA · ${names[language]}`;
+        }
+        for (const link of document.querySelectorAll('.film-link')) link.href = film;
+        for (const link of document.querySelectorAll('.userscript')) link.href = scripts[language];
+      }
+
+      const ua = navigator.userAgent;
+      const device = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
+        ? 'ios' : /Android/.test(ua) ? 'android' : 'computer';
+      const mine = document.getElementById(device);
+      mine.open = true;
+      mine.querySelector('.this-device').hidden = false;
+      mine.parentElement.insertBefore(mine, document.querySelector('details'));
+
+      for (const input of document.querySelectorAll('input[name="language"]')) {
+        input.checked = input.value === language;
+        input.addEventListener('change', () => {
+          language = input.value;
+          saveChoice(language);
+          render();
+        });
+      }
+
+      document.addEventListener('click', async event => {
+        const button = event.target.closest('[data-copy]');
+        if (!button) return;
+        const text = button.dataset.copy === 'film' ? film : bookmarklets[language];
+        if (!text) return;
+        button.parentElement.querySelector('.copied, textarea')?.remove();
+        try {
+          await navigator.clipboard.writeText(text);
+          const note = document.createElement('span');
+          note.className = 'copied';
+          note.textContent = t('copied');
+          button.after(note);
+          setTimeout(() => note.remove(), 2500);
+        } catch {
+          const box = document.createElement('textarea');
+          box.readOnly = true;
+          box.value = text;
+          button.after(box);
+          box.select();
+        }
+      });
+
+      render();
+      try {
+        const response = await fetch('./userscripts/bookmarklets.json');
+        if (response.ok) bookmarklets = await response.json();
+      } catch {
+        // The bookmark buttons stay plain links to the film.
+      }
+      render();
+    </script>
   </body>
 </html>

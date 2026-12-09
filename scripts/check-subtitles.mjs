@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { parseSrt } from './srt.mjs';
+import { parseSrt } from '../assets/srt.mjs';
 
 async function readCues(path) {
   const bytes = await readFile(path);
@@ -43,16 +43,15 @@ async function checkTrack(file, reference) {
   if (issues.length) process.exitCode = 1;
 }
 
-const englishFile = process.argv[2];
-if (!englishFile) {
-  console.error('Usage: node check-subtitles.mjs <English SRT path>');
-  process.exit(1);
-}
+// Compares the translations with the Guardian's English captions
+// (subtitles/english-reference.srt by default, or a path given as an argument).
+const subtitles = new URL('../subtitles/', import.meta.url);
+const englishFile = process.argv[2] ?? new URL('english-reference.srt', subtitles).pathname;
 
 try {
   const reference = await readCues(englishFile);
   console.log(`${englishFile}: ${reference.length} reference cues`);
-  for (const file of ['uzbek.srt', 'russian.srt']) {
+  for (const file of ['uzbek.srt', 'russian.srt'].map(name => new URL(name, subtitles).pathname)) {
     try {
       await checkTrack(file, reference);
     } catch (error) {

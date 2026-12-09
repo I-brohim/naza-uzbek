@@ -1,13 +1,12 @@
 import { parseSrt } from './srt.mjs';
 import { applyLanguage, saveChoice, savedChoice, t } from './i18n.js';
 
-const tracks = { uz: 'uzbek.srt', ru: 'russian.srt' };
+const tracks = { uz: '../subtitles/uzbek.srt', ru: '../subtitles/russian.srt' };
 const cachedTracks = new Map();
 const selector = document.querySelector('#subtitle-language');
 const subtitle = document.querySelector('#subtitle');
 const subtitleStatus = document.querySelector('#subtitle-status');
 const playerStatus = document.querySelector('#player-status');
-const playerMessage = document.querySelector('#player-message');
 
 let player;
 let playerFailed = false;
@@ -69,9 +68,7 @@ function showSubtitleStatus(key) {
   subtitleStatus.textContent = t(key);
 }
 
-function showPlayerMessage(key) {
-  playerMessage.dataset.i18n = key;
-  playerMessage.textContent = t(key);
+function showWatchLink() {
   playerStatus.hidden = false;
 }
 
@@ -87,7 +84,7 @@ selector.addEventListener('change', () => {
 selectTrack(selector.value);
 
 const loadTimer = setTimeout(() => {
-  showPlayerMessage('playerSlow');
+  showWatchLink();
 }, 15000);
 
 window.onYouTubeIframeAPIReady = () => {
@@ -112,13 +109,13 @@ window.onYouTubeIframeAPIReady = () => {
         clearInterval(syncTimer);
         clearTimeout(loadTimer);
         syncSubtitle();
-        // Nothing can play here, so drop the dead player and point to watch.html.
+        // Nothing can play here, so drop the dead player and link to the setup page.
         // The language menu stays, because it also switches the page text.
         for (const element of [document.querySelector('.video'), subtitle, subtitleStatus]) {
           element.hidden = true;
         }
         selector.querySelector('option[value="off"]').hidden = true;
-        showPlayerMessage(event.data === 101 || event.data === 150 ? 'playerBlocked' : 'playerFailed');
+        showWatchLink();
       },
     },
   });
@@ -129,6 +126,6 @@ api.src = 'https://www.youtube.com/iframe_api';
 api.async = true;
 api.addEventListener('error', () => {
   clearTimeout(loadTimer);
-  showPlayerMessage('playerNoLoad');
+  showWatchLink();
 });
 document.head.append(api);

@@ -1,22 +1,22 @@
 // Builds the tools that show these subtitles on the official video on YouTube:
-//   naza-uzbek.user.js, naza-russian.user.js  userscripts (automatic, install once)
-//   bookmarklets.json                          one-click bookmarks used by watch.html
-// Run `node build-watch-tools.mjs` again whenever uzbek.srt or russian.srt changes.
+//   userscripts/naza-uzbek.user.js, naza-russian.user.js  userscripts (automatic, install once)
+//   userscripts/bookmarklets.json                          one-click bookmarks used by index.html
+// Run `node scripts/build-watch-tools.mjs` again whenever a file in subtitles/ changes.
 import { readFile, writeFile } from 'node:fs/promises';
 import { deflateRawSync } from 'node:zlib';
-import { parseSrt } from './srt.mjs';
+import { parseSrt } from '../assets/srt.mjs';
 
 const videoId = 'DZTgLBZ9Zuc';
 
 const languages = [
   {
-    lang: 'uz', file: 'uzbek.srt', script: 'naza-uzbek.user.js',
+    lang: 'uz', file: '../subtitles/uzbek.srt', script: '../userscripts/naza-uzbek.user.js',
     name: 'NAZA — o‘zbekcha subtitrlar', label: 'O‘zbekcha',
     on: 'NAZA: o‘zbekcha subtitrlar yoqildi', off: 'NAZA: subtitrlar o‘chirildi',
     description: 'Shows Uzbek subtitles on the official NAZA documentary on YouTube.',
   },
   {
-    lang: 'ru', file: 'russian.srt', script: 'naza-russian.user.js',
+    lang: 'ru', file: '../subtitles/russian.srt', script: '../userscripts/naza-russian.user.js',
     name: 'NAZA — русские субтитры', label: 'Русский',
     on: 'NAZA: русские субтитры включены', off: 'NAZA: субтитры выключены',
     description: 'Shows Russian subtitles on the official NAZA documentary on YouTube.',
@@ -171,7 +171,7 @@ for (const language of languages) {
   const code = `(${showSubtitles})(${config(false)})`
     .split('\n').map(line => line.trim()).filter(Boolean).join('\n');
   bookmarklets[language.lang] = `javascript:${encodeURIComponent(code)}`;
-  console.log(`${language.script}: ${cues.length} cues, bookmarklet ${bookmarklets[language.lang].length} characters`);
+  console.log(`${language.script.replace('../', '')}: ${cues.length} cues, bookmarklet ${bookmarklets[language.lang].length} characters`);
 }
 
-await writeFile(new URL('bookmarklets.json', import.meta.url), `${JSON.stringify(bookmarklets)}\n`);
+await writeFile(new URL('../userscripts/bookmarklets.json', import.meta.url), `${JSON.stringify(bookmarklets)}\n`);

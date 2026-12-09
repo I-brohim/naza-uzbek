@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>NAZA</title>
+    <link rel="stylesheet" href="./assets/styles.css">
+    <script type="module" src="./assets/player.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>NAZA</h1>
+        <div class="header-actions">
+          <a class="guardian-link" href="./" data-i18n="watchWithSubtitles">Subtitrlar bilan ko‘rish</a>
+          <a class="guardian-link" href="https://www.theguardian.com/film/ng-interactive/2026/dec/07/naza-the-official-documentary" target="_blank" rel="noopener" data-i18n="watchOnGuardian" data-i18n-aria="watchOnGuardianAria" aria-label="The Guardian saytida ko‘rish (yangi oynada ochiladi)">The Guardian saytida ko‘rish</a>
+          <div class="subtitle-picker">
+            <label for="subtitle-language" data-i18n="subtitles">Subtitrlar</label>
+            <select id="subtitle-language">
+              <option value="uz" lang="uz" selected>O‘zbekcha</option>
+              <option value="ru" lang="ru">Русский</option>
+              <option value="off" data-i18n="off">O‘chirilgan</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <div class="video"><div id="player"></div></div>
+      <p id="subtitle" class="subtitle" dir="auto"></p>
+      <p id="subtitle-status" class="status" role="status" hidden></p>
+      <p id="player-status" class="status" role="status" hidden>
+        <a href="./" data-i18n="watchOnYouTube">YouTube’da subtitrlar bilan ko‘rish</a>
+      </p>
+      <noscript>
+        <p class="status">Subtitrlar bilan ko‘rish uchun JavaScript’ni yoqing.
+          <a href="https://www.youtube.com/watch?v=DZTgLBZ9Zuc">YouTube’da ko‘rish</a>
+        </p>
+      </noscript>
+    </main>
+  </body>
+</html>
