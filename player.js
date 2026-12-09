@@ -111,9 +111,12 @@ window.onYouTubeIframeAPIReady = () => {
         clearInterval(syncTimer);
         clearTimeout(loadTimer);
         syncSubtitle();
+        // Nothing can play here, so drop the dead player and point to watch.html.
+        for (const element of [document.querySelector('.video'), subtitle, subtitleStatus,
+          selector.closest('.subtitle-picker')]) element.hidden = true;
         showPlayerMessage(event.data === 101 || event.data === 150
-          ? 'The uploader has disabled playback on other websites.'
-          : 'YouTube could not play this video here.');
+          ? 'The Guardian doesn’t allow this film to play on other websites.'
+          : 'YouTube couldn’t play the film here.');
       },
     },
   });

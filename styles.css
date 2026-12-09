@@ -116,3 +116,7 @@ select {
 a {
   color: #f2cc8e;
 }
+
+[hidden] {
+  display: none !important;
+}
