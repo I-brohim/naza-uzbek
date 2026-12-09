@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="uz">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Watch NAZA with Uzbek subtitles</title>
+    <title data-i18n="watchTitle">NAZA filmini subtitrlar bilan ko‘rish</title>
     <link rel="stylesheet" href="./styles.css">
     <style>
       main { max-width: 44rem; }
@@ -37,65 +37,75 @@
     <main>
       <header>
         <h1>NAZA</h1>
-        <a class="guardian-link" href="./">Back</a>
+        <a class="guardian-link" href="./" data-i18n="back"></a>
       </header>
 
-      <h2>Watch with subtitles</h2>
-      <p class="lead">The Guardian lets this film play only on YouTube and on its own site. You watch it on YouTube, and this adds our subtitles to the video there. You set it up once on each device.</p>
+      <h2 data-i18n="watchWithSubtitles"></h2>
+      <p class="lead" data-i18n="lead"></p>
 
       <fieldset class="language">
-        <legend>Subtitles</legend>
+        <legend data-i18n="subtitles"></legend>
         <label><input type="radio" name="language" value="uz" checked> <span lang="uz">O‘zbekcha</span></label>
         <label><input type="radio" name="language" value="ru"> <span lang="ru">Русский</span></label>
       </fieldset>
 
       <details id="computer">
-        <summary>On a computer <span class="this-device" hidden>This device</span></summary>
+        <summary><span data-i18n="computerTitle"></span> <span class="this-device" data-i18n="thisDevice" hidden></span></summary>
         <ol>
-          <li>Drag this button to your bookmarks bar:
-            <a class="button bookmarklet" href="https://www.youtube.com/watch?v=DZTgLBZ9Zuc">NAZA · O‘zbekcha</a>
-            <span class="hint">Can’t see the bar? Press Ctrl+Shift+B, or ⌘+Shift+B on a Mac.</span></li>
-          <li><a class="film-link" href="https://www.youtube.com/watch?v=DZTgLBZ9Zuc" target="_blank" rel="noopener">Open the film on YouTube</a>, then click the bookmark.
-            <span class="hint">Subtitles start at 1:03. Click the bookmark again to turn them off.</span></li>
+          <li data-i18n-html="computerDrag"></li>
+          <li data-i18n-html="computerOpen"></li>
         </ol>
-        <p>To have subtitles turn on by themselves, install the Tampermonkey or Violentmonkey browser extension, then <a class="userscript" href="./naza-uzbek.user.js">install this userscript</a>.</p>
+        <p data-i18n-html="computerAuto"></p>
       </details>
 
       <details id="ios">
-        <summary>On an iPhone or iPad <span class="this-device" hidden>This device</span></summary>
+        <summary><span data-i18n="iosTitle"></span> <span class="this-device" data-i18n="thisDevice" hidden></span></summary>
         <ol>
-          <li><button type="button" data-copy="code">Copy the subtitle code</button></li>
-          <li>Bookmark this page: tap Share, then Add Bookmark. Open Bookmarks, tap Edit, and edit the new bookmark: name it <strong>NAZA</strong> and replace its address with the code you copied.</li>
-          <li>Open the film in Safari: <button type="button" data-copy="film">Copy the film link</button> and paste it into Safari’s address bar.
-            <span class="hint">Pasting keeps it in Safari. The YouTube app can’t show these subtitles.</span></li>
-          <li>When the film opens, tap Bookmarks and tap <strong>NAZA</strong>. Play the video; subtitles start at 1:03.</li>
+          <li><button type="button" data-copy="code" data-i18n="copyCode"></button></li>
+          <li data-i18n-html="iosBookmark"></li>
+          <li data-i18n-html="iosOpen"></li>
+          <li data-i18n-html="iosRun"></li>
         </ol>
       </details>
 
       <details id="android">
-        <summary>On Android <span class="this-device" hidden>This device</span></summary>
+        <summary><span data-i18n="androidTitle"></span> <span class="this-device" data-i18n="thisDevice" hidden></span></summary>
         <ol>
-          <li><button type="button" data-copy="code">Copy the subtitle code</button></li>
-          <li>In Chrome, bookmark this page (⋮, then ☆). Tap Edit in the message that appears, name it <strong>NAZA</strong>, and replace its URL with the code you copied.</li>
-          <li>Open the film in Chrome: <button type="button" data-copy="film">Copy the film link</button> and paste it into Chrome’s address bar.
-            <span class="hint">Pasting keeps it in Chrome. The YouTube app can’t show these subtitles.</span></li>
-          <li>When the film opens, tap the address bar, type <strong>NAZA</strong> and tap the NAZA bookmark in the suggestions.</li>
+          <li><button type="button" data-copy="code" data-i18n="copyCode"></button></li>
+          <li data-i18n-html="androidBookmark"></li>
+          <li data-i18n-html="androidOpen"></li>
+          <li data-i18n-html="androidRun"></li>
         </ol>
-        <p>In Firefox for Android you can instead add the Violentmonkey extension and <a class="userscript" href="./naza-uzbek.user.js">install this userscript</a>. Then subtitles turn on by themselves.</p>
+        <p data-i18n-html="androidAuto"></p>
       </details>
 
       <details id="anywhere">
-        <summary>On a TV, or in the YouTube app</summary>
-        <p>These subtitles can’t be added there. YouTube can machine-translate the Guardian’s English captions into Uzbek instead: turn captions on, then choose Auto-translate, then Uzbek, in the captions settings. That translation is Google’s, not ours.</p>
+        <summary data-i18n="tvTitle"></summary>
+        <p data-i18n="tvText"></p>
       </details>
+
+      <noscript><p>Bu sahifa uchun JavaScript’ni yoqing. Включите JavaScript для этой страницы.</p></noscript>
     </main>
 
     <script type="module">
+      import { applyLanguage, saveChoice, savedChoice, t } from './i18n.js';
+
       const film = 'https://www.youtube.com/watch?v=DZTgLBZ9Zuc';
       const names = { uz: 'O‘zbekcha', ru: 'Русский' };
       const scripts = { uz: './naza-uzbek.user.js', ru: './naza-russian.user.js' };
       let bookmarklets = {};
-      let language = 'uz';
+      let language = savedChoice() === 'ru' ? 'ru' : 'uz';
+
+      // Translated markup is rebuilt on each switch, so links get filled in after it.
+      function render() {
+        applyLanguage(language);
+        for (const link of document.querySelectorAll('.bookmarklet')) {
+          link.href = bookmarklets[language] || film;
+          link.textContent = `NAZA · ${names[language]}`;
+        }
+        for (const link of document.querySelectorAll('.film-link')) link.href = film;
+        for (const link of document.querySelectorAll('.userscript')) link.href = scripts[language];
+      }
 
       const ua = navigator.userAgent;
       const device = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
@@ -105,47 +115,45 @@
       mine.querySelector('.this-device').hidden = false;
       mine.parentElement.insertBefore(mine, document.querySelector('details'));
 
-      function update() {
-        for (const link of document.querySelectorAll('.bookmarklet')) {
-          link.href = bookmarklets[language] || film;
-          link.textContent = `NAZA · ${names[language]}`;
-        }
-        for (const link of document.querySelectorAll('.userscript')) link.href = scripts[language];
-      }
-
       for (const input of document.querySelectorAll('input[name="language"]')) {
-        input.addEventListener('change', () => { language = input.value; update(); });
-      }
-
-      for (const button of document.querySelectorAll('[data-copy]')) {
-        button.addEventListener('click', async () => {
-          const text = button.dataset.copy === 'film' ? film : bookmarklets[language];
-          if (!text) return;
-          button.parentElement.querySelector('.copied, textarea')?.remove();
-          try {
-            await navigator.clipboard.writeText(text);
-            const note = document.createElement('span');
-            note.className = 'copied';
-            note.textContent = 'Copied';
-            button.after(note);
-            setTimeout(() => note.remove(), 2500);
-          } catch {
-            const box = document.createElement('textarea');
-            box.readOnly = true;
-            box.value = text;
-            button.after(box);
-            box.select();
-          }
+        input.checked = input.value === language;
+        input.addEventListener('change', () => {
+          language = input.value;
+          saveChoice(language);
+          render();
         });
       }
 
+      document.addEventListener('click', async event => {
+        const button = event.target.closest('[data-copy]');
+        if (!button) return;
+        const text = button.dataset.copy === 'film' ? film : bookmarklets[language];
+        if (!text) return;
+        button.parentElement.querySelector('.copied, textarea')?.remove();
+        try {
+          await navigator.clipboard.writeText(text);
+          const note = document.createElement('span');
+          note.className = 'copied';
+          note.textContent = t('copied');
+          button.after(note);
+          setTimeout(() => note.remove(), 2500);
+        } catch {
+          const box = document.createElement('textarea');
+          box.readOnly = true;
+          box.value = text;
+          button.after(box);
+          box.select();
+        }
+      });
+
+      render();
       try {
         const response = await fetch('./bookmarklets.json');
         if (response.ok) bookmarklets = await response.json();
       } catch {
         // The bookmark buttons stay plain links to the film.
       }
-      update();
+      render();
     </script>
   </body>
 </html>

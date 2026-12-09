@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="uz">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,14 +13,14 @@
       <header>
         <h1>NAZA</h1>
         <div class="header-actions">
-          <a class="guardian-link" href="./watch.html">Watch with subtitles</a>
-          <a class="guardian-link" href="https://www.theguardian.com/film/ng-interactive/2026/dec/07/naza-the-official-documentary" target="_blank" rel="noopener" aria-label="Watch on The Guardian (opens in a new tab)">Watch on The Guardian</a>
+          <a class="guardian-link" href="./watch.html" data-i18n="watchWithSubtitles">Subtitrlar bilan ko‘rish</a>
+          <a class="guardian-link" href="https://www.theguardian.com/film/ng-interactive/2026/dec/07/naza-the-official-documentary" target="_blank" rel="noopener" data-i18n="watchOnGuardian" data-i18n-aria="watchOnGuardianAria" aria-label="The Guardian saytida ko‘rish (yangi oynada ochiladi)">The Guardian saytida ko‘rish</a>
           <div class="subtitle-picker">
-            <label for="subtitle-language">Subtitles</label>
+            <label for="subtitle-language" data-i18n="subtitles">Subtitrlar</label>
             <select id="subtitle-language">
               <option value="uz" lang="uz" selected>O‘zbekcha</option>
               <option value="ru" lang="ru">Русский</option>
-              <option value="off">Off</option>
+              <option value="off" data-i18n="off">O‘chirilgan</option>
             </select>
           </div>
         </div>
@@ -31,11 +31,11 @@
       <p id="subtitle-status" class="status" role="status" hidden></p>
       <p id="player-status" class="status" role="status" hidden>
         <span id="player-message"></span>
-        <a href="./watch.html">Watch it on YouTube with subtitles</a>
+        <a href="./watch.html" data-i18n="watchOnYouTube">YouTube’da subtitrlar bilan ko‘rish</a>
       </p>
       <noscript>
-        <p class="status">Enable JavaScript to watch here with subtitles.
-          <a href="https://www.youtube.com/watch?v=DZTgLBZ9Zuc&amp;t=1992s">Watch on YouTube</a>
+        <p class="status">Subtitrlar bilan ko‘rish uchun JavaScript’ni yoqing.
+          <a href="https://www.youtube.com/watch?v=DZTgLBZ9Zuc">YouTube’da ko‘rish</a>
         </p>
       </noscript>
     </main>

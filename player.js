@@ -1,7 +1,7 @@
 import { parseSrt } from './srt.mjs';
+import { applyLanguage, saveChoice, savedChoice, t } from './i18n.js';
 
 const tracks = { uz: 'uzbek.srt', ru: 'russian.srt' };
-const storageKey = 'naza-subtitle-language';
 const cachedTracks = new Map();
 const selector = document.querySelector('#subtitle-language');
 const subtitle = document.querySelector('#subtitle');
@@ -44,12 +44,12 @@ async function selectTrack(language) {
   const file = tracks[language];
   activeCues = [];
   subtitle.lang = file ? language : 'en';
-  subtitle.hidden = !file;
-  subtitleStatus.hidden = !file;
+  subtitle.hidden = !file || playerFailed;
+  subtitleStatus.hidden = !file || playerFailed;
   syncSubtitle();
   if (!file) return;
 
-  subtitleStatus.textContent = 'Loading subtitles…';
+  showSubtitleStatus('loadingSubtitles');
   try {
     const cues = await loadTrack(file);
     if (version !== selectionVersion) return;
@@ -58,35 +58,36 @@ async function selectTrack(language) {
     syncSubtitle();
   } catch {
     if (version === selectionVersion) {
-      subtitleStatus.textContent = `Subtitles unavailable. Check that ${file} is a valid UTF-8 SRT file in the site root.`;
+      showSubtitleStatus('subtitlesUnavailable');
     }
   }
 }
 
-try {
-  const saved = localStorage.getItem(storageKey);
-  if (saved === 'off' || Object.hasOwn(tracks, saved)) selector.value = saved;
-} catch {
-  // The selector still works when browser storage is unavailable.
+// Messages keep their key, so switching language translates them too.
+function showSubtitleStatus(key) {
+  subtitleStatus.dataset.i18n = key;
+  subtitleStatus.textContent = t(key);
 }
 
+function showPlayerMessage(key) {
+  playerMessage.dataset.i18n = key;
+  playerMessage.textContent = t(key);
+  playerStatus.hidden = false;
+}
+
+const saved = savedChoice();
+if (saved === 'off' || Object.hasOwn(tracks, saved)) selector.value = saved;
+applyLanguage(selector.value);
+
 selector.addEventListener('change', () => {
-  try {
-    localStorage.setItem(storageKey, selector.value);
-  } catch {
-    // Browser settings can prevent saving the choice between visits.
-  }
+  saveChoice(selector.value);
+  applyLanguage(selector.value);
   selectTrack(selector.value);
 });
 selectTrack(selector.value);
 
-function showPlayerMessage(message) {
-  playerMessage.textContent = message;
-  playerStatus.hidden = false;
-}
-
 const loadTimer = setTimeout(() => {
-  showPlayerMessage('The embedded YouTube player is taking too long to load.');
+  showPlayerMessage('playerSlow');
 }, 15000);
 
 window.onYouTubeIframeAPIReady = () => {
@@ -112,11 +113,12 @@ window.onYouTubeIframeAPIReady = () => {
         clearTimeout(loadTimer);
         syncSubtitle();
         // Nothing can play here, so drop the dead player and point to watch.html.
-        for (const element of [document.querySelector('.video'), subtitle, subtitleStatus,
-          selector.closest('.subtitle-picker')]) element.hidden = true;
-        showPlayerMessage(event.data === 101 || event.data === 150
-          ? 'The Guardian doesn’t allow this film to play on other websites.'
-          : 'YouTube couldn’t play the film here.');
+        // The language menu stays, because it also switches the page text.
+        for (const element of [document.querySelector('.video'), subtitle, subtitleStatus]) {
+          element.hidden = true;
+        }
+        selector.querySelector('option[value="off"]').hidden = true;
+        showPlayerMessage(event.data === 101 || event.data === 150 ? 'playerBlocked' : 'playerFailed');
       },
     },
   });
@@ -127,6 +129,6 @@ api.src = 'https://www.youtube.com/iframe_api';
 api.async = true;
 api.addEventListener('error', () => {
   clearTimeout(loadTimer);
-  showPlayerMessage('The embedded YouTube player could not load.');
+  showPlayerMessage('playerNoLoad');
 });
 document.head.append(api);
